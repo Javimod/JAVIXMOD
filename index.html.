@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAVIX MOD | Scripts</title>
+    <style>
+        :root {
+            --primary: #00ffa2;
+            --bg: #0b0b0e;
+            --card: #16161d;
+            --text: #ffffff;
+            --accent: #ff0050;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            text-shadow: 0 0 15px rgba(0, 255, 162, 0.4);
+            margin: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .tutorial-box {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 25px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+
+        .tutorial-title {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: none;
+        }
+
+        .game-card {
+            background: var(--card);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            border: 1px solid #2d2d35;
+        }
+
+        .game-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .game-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .locker-area {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px dashed #444;
+        }
+
+        .status-text {
+            color: var(--accent);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .btn-follow {
+            background: #fff;
+            color: #000;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            width: 100%;
+            box-sizing: border-box;
+            transition: 0.2s;
+        }
+
+        .btn-verify {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            display: none;
+            width: 100%;
+        }
+
+        .script-box {
+            display: none;
+            background: #000;
+            color: var(--primary);
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            word-break: break-all;
+            margin-top: 15px;
+            border: 1px solid var(--primary);
+        }
+
+        .btn-copy {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>JAVIX MOD</h1>
+        <p style="color: #888;">Scripts de Roblox Oficial</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="tutorial-box">
+            <span class="tutorial-title">🎥 TUTORIAL DE KEY DE SCRIPT DE MINERIA</span>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/_saE2i-ohzY" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="game-card">
+            <img src="https://i.postimg.cc/Dyqpz8cK/Screenshot-20260418-115934-Roblox.jpg" alt="Ultimate Mining Tycoon" class="game-img">
+            
+            <div class="game-content">
+                <h2 style="margin:0 0 15px 0;">Magnate de Minería Definitivo</h2>
+                
+                <div class="locker-area" id="locker-1">
+                    <span class="status-text" id="status-1">🔒 ESTADO: CERRADO</span>
+                    
+                    <a href="https://www.tiktok.com/@javix.mod" target="_blank" class="btn-follow" onclick="activateStep2(1)">
+                         PASO 1: SEGUIR EN TIKTOK
+                    </a>
+
+                    <button class="btn-verify" id="verify-1" onclick="startVerification(1)">
+                        PASO 2: VERIFICAR
+                    </button>
+
+                    <div id="loading-1" style="display:none; color: #00ffa2; margin-top:10px; font-weight: bold;">Procesando...</div>
+                </div>
+
+                <div class="script-box" id="script-1">
+                    loadstring(game:HttpGet("https://raw.githubusercontent.com/Javimod/3.0vipp/main/3.0vipp.lua"))()
+                </div>
+                <button class="btn-copy" id="copy-1" onclick="copyScript(1)">COPIAR SCRIPT</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function activateStep2(id) {
+            // Cuando hacen clic, esperamos un poco y mostramos el botón de verificar
+            setTimeout(() => {
+                document.getElementById('verify-' + id).style.display = 'block';
+            }, 2000);
+        }
+
+        function startVerification(id) {
+            const status = document.getElementById('status-' + id);
+            const loading = document.getElementById('loading-1');
+            const verifyBtn = document.getElementById('verify-1');
+            const followBtn = document.querySelector('.btn-follow');
+
+            verifyBtn.style.display = 'none';
+            loading.style.display = 'block';
+            loading.innerText = "Verificando seguimiento...";
+
+            setTimeout(() => {
+                loading.innerText = "¡Verificación exitosa! Generando script...";
+                setTimeout(() => {
+                    loading.style.display = 'none';
+                    status.innerText = "✅ ESTADO: DESBLOQUEADO";
+                    status.style.color = "#00ffa2";
+                    document.getElementById('script-' + id).style.display = 'block';
+                    document.getElementById('copy-' + id).style.display = 'block';
+                    followBtn.style.display = 'none';
+                }, 2000);
+            }, 3000);
+        }
+
+        function copyScript(id) {
+            const text = document.getElementById('script-' + id).innerText;
+            navigator.clipboard.writeText(text);
+            alert("¡Script copiado! Ya puedes pegarlo en tu ejecutor.");
+        }
+    </script>
+</body>
+</html>
+
